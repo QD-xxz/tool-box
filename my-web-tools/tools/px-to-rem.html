@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free PX to REM Converter - Convert pixels to REM units instantly for responsive web design. Customize base font size and get accurate conversions for CSS.">
+    <meta name="keywords" content="px to rem, rem converter, responsive design, css units, web development tools">
+    <link rel="canonical" href="https://yourwebsite.com/tools/px-to-rem.html">
+    
+    <title>PX to REM Converter - Free Online Tool | Frontend Dev Toolkit</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">FD</div>
+                    <span>Frontend Dev Toolkit</span>
+                </a>
+                
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Tools ▾</a>
+                        <div class="dropdown-menu">
+                            <a href="css-shadow.html" class="dropdown-item">CSS Shadow Generator</a>
+                            <a href="px-to-rem.html" class="dropdown-item">PX to REM Converter</a>
+                            <a href="json-formatter.html" class="dropdown-item">JSON Formatter</a>
+                            <a href="meta-generator.html" class="dropdown-item">Meta Tag Generator</a>
+                            <a href="image-base64.html" class="dropdown-item">Image to Base64</a>
+                        </div>
+                    </li>
+                    <li><a href="../about.html" class="nav-link">About</a></li>
+                    <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="tool-page">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1>PX to REM Converter</h1>
+                <p class="subtitle">Convert pixels to REM units instantly for responsive web design</p>
+            </div>
+
+            <!-- Tool Layout -->
+            <div class="tool-layout">
+                <!-- Main Tool Area -->
+                <div class="tool-main">
+                    <!-- Converter Tool Card -->
+                    <div class="tool-card">
+                        <h2>Unit Converter</h2>
+                        
+                        <!-- Base Font Size -->
+                        <div class="form-group">
+                            <label class="form-label">Base Font Size (px)</label>
+                            <input type="number" id="baseFontSize" class="form-input" value="16" min="1" max="100">
+                            <small style="color: var(--text-muted);">Default browser font size is 16px</small>
+                        </div>
+
+                        <!-- PX to REM -->
+                        <div class="form-group">
+                            <label class="form-label">Pixels (PX)</label>
+                            <input type="number" id="pxInput" class="form-input" placeholder="Enter pixel value" value="16">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">REM</label>
+                            <div class="input-group">
+                                <input type="text" id="remOutput" class="form-input" readonly value="1">
+                                <button class="btn btn-primary" onclick="copyRem()">Copy</button>
+                            </div>
+                        </div>
+
+                        <hr style="margin: var(--spacing-lg) 0; border: none; border-top: 1px solid var(--border-color);">
+
+                        <!-- REM to PX -->
+                        <div class="form-group">
+                            <label class="form-label">REM</label>
+                            <input type="number" id="remInput" class="form-input" placeholder="Enter REM value" value="1" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Pixels (PX)</label>
+                            <div class="input-group">
+                                <input type="text" id="pxOutput" class="form-input" readonly value="16">
+                                <button class="btn btn-primary" onclick="copyPx()">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Table -->
+                    <div class="tool-card">
+                        <h2>Quick Reference Table</h2>
+                        <div style="overflow-x: auto;">
+                            <table id="conversionTable" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background-color: var(--bg-tertiary);">
+                                        <th style="padding: var(--spacing-sm); text-align: left; border-bottom: 2px solid var(--border-color);">PX</th>
+                                        <th style="padding: var(--spacing-sm); text-align: left; border-bottom: 2px solid var(--border-color);">REM</th>
+                                        <th style="padding: var(--spacing-sm); text-align: left; border-bottom: 2px solid var(--border-color);">Common Use</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Generated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Introduction Section -->
+                    <div class="content-section">
+                        <h2>What is PX to REM Converter?</h2>
+                        <p>
+                            The PX to REM Converter is an essential tool for modern web developers working on responsive websites.
+                            It provides instant, accurate conversions between pixel (px) and REM (root em) units, two of the most
+                            commonly used CSS measurement units. This tool eliminates the need for manual calculations and helps
+                            you implement scalable, accessible designs that adapt beautifully across different devices and user
+                            preferences.
+                        </p>
+                        <p>
+                            Understanding the relationship between pixels and REM units is crucial for creating websites that
+                            respect user preferences and accessibility settings. When users adjust their browser's default font
+                            size, designs built with REM units automatically scale proportionally, maintaining visual hierarchy
+                            and readability. This converter makes it easy to work with REM units by providing instant conversions
+                            and a comprehensive reference table for common values.
+                        </p>
+                        <p>
+                            Whether you're converting an existing pixel-based design to use REM units, or starting a new project
+                            with responsive design principles, this tool streamlines your workflow. Simply enter your base font
+                            size (typically 16px) and convert any pixel value to its REM equivalent, or vice versa. The quick
+                            reference table provides common conversions at a glance, helping you make informed decisions about
+                            spacing, typography, and layout dimensions.
+                        </p>
+                    </div>
+
+                    <!-- How to Use Section -->
+                    <div class="content-section">
+                        <h2>How to Use the PX to REM Converter</h2>
+                        <ol>
+                            <li>
+                                <strong>Set Your Base Font Size:</strong> Enter your project's base font size in the "Base Font
+                                Size" field. The default is 16px, which is the standard browser default. If your project uses a
+                                different base size, adjust this value accordingly. All conversions will be calculated relative
+                                to this base size.
+                            </li>
+                            <li>
+                                <strong>Convert PX to REM:</strong> Enter a pixel value in the "Pixels (PX)" input field. The
+                                tool will instantly calculate and display the equivalent REM value. For example, with a 16px
+                                base, 32px equals 2rem. Click the "Copy" button to copy the REM value to your clipboard.
+                            </li>
+                            <li>
+                                <strong>Convert REM to PX:</strong> Enter a REM value in the "REM" input field below the
+                                separator. The tool will calculate and display the equivalent pixel value based on your base
+                                font size. This is useful when you need to know the actual pixel dimensions for design mockups
+                                or specifications.
+                            </li>
+                            <li>
+                                <strong>Use the Quick Reference Table:</strong> Scroll down to view a comprehensive table of
+                                common pixel-to-REM conversions. This table updates automatically when you change the base font
+                                size, providing instant reference for frequently used values. The table includes common use cases
+                                for each value, helping you make appropriate choices for different design elements.
+                            </li>
+                            <li>
+                                <strong>Copy Values Quickly:</strong> Use the "Copy" buttons next to each output field to
+                                instantly copy the converted value to your clipboard. This makes it easy to paste values directly
+                                into your CSS files without manual typing, reducing errors and speeding up your workflow.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Knowledge Section -->
+                    <div class="content-section">
+                        <h2>Understanding REM Units: Why Responsive Design Needs REM</h2>
+
+                        <h3>What are REM Units?</h3>
+                        <p>
+                            REM stands for "Root EM" and is a relative CSS unit that's based on the root element's font size
+                            (typically the html element). Unlike pixels, which are absolute units, REM units scale proportionally
+                            when users change their browser's default font size. This makes REM units essential for creating
+                            accessible, user-friendly websites that respect individual preferences and needs.
+                        </p>
+                        <p>
+                            The calculation is simple: 1rem equals the font size of the root element. If the root font size is
+                            16px (the browser default), then 1rem = 16px, 2rem = 32px, 0.5rem = 8px, and so on. This consistent
+                            relationship makes it easy to maintain proportional spacing and sizing throughout your design, while
+                            still allowing the entire layout to scale based on user preferences.
+                        </p>
+
+                        <h3>Why Use REM Instead of Pixels?</h3>
+                        <p>
+                            <strong>Accessibility:</strong> Many users with visual impairments increase their browser's default
+                            font size to make text more readable. When you use REM units, your entire layout scales proportionally
+                            with this setting, maintaining readability and usability. Pixel-based designs ignore these preferences,
+                            potentially making your site difficult or impossible for some users to access.
+                        </p>
+                        <p>
+                            <strong>Consistency:</strong> REM units make it easier to maintain consistent proportions throughout
+                            your design. When you define spacing, padding, and margins in REM units relative to your typography,
+                            everything scales together harmoniously. This creates a more cohesive visual hierarchy that adapts
+                            gracefully to different viewing conditions.
+                        </p>
+                        <p>
+                            <strong>Responsive Design:</strong> REM units simplify responsive design by reducing the need for
+                            media query adjustments. Instead of defining different pixel values for various breakpoints, you can
+                            adjust the root font size and let REM-based values scale automatically. This approach results in
+                            cleaner, more maintainable CSS code.
+                        </p>
+                        <p>
+                            <strong>Future-Proofing:</strong> As screen sizes and resolutions continue to diversify, relative
+                            units like REM become increasingly important. They provide flexibility that pixel-based designs
+                            cannot match, ensuring your website remains usable across current and future devices without
+                            constant redesigns.
+                        </p>
+
+                        <h3>REM vs EM vs PX: Choosing the Right Unit</h3>
+                        <p>
+                            <strong>REM (Root EM):</strong> Best for most layout properties including padding, margins, widths,
+                            and font sizes. REM units are predictable because they always reference the root element, making
+                            calculations straightforward and avoiding the compounding issues that can occur with EM units.
+                        </p>
+                        <p>
+                            <strong>EM:</strong> Useful for properties that should scale relative to the element's own font size,
+                            such as padding within buttons or line-height. EM units compound through nested elements, which can
+                            be powerful but also tricky to manage. Use EM when you want component-level scaling.
+                        </p>
+                        <p>
+                            <strong>PX (Pixels):</strong> Still appropriate for very small values like borders (1px, 2px) or
+                            when you need pixel-perfect precision for specific design elements. However, for most layout and
+                            typography purposes, REM units provide better accessibility and flexibility.
+                        </p>
+
+                        <h3>Best Practices for Using REM Units</h3>
+                        <p>
+                            <strong>Set a Sensible Base:</strong> Keep your root font size at 16px (or use percentage: 100%)
+                            unless you have a specific reason to change it. This respects the browser default and user
+                            preferences. If you need larger or smaller base sizes, use percentages (e.g., 112.5% for 18px base)
+                            to maintain scalability.
+                        </p>
+                        <p>
+                            <strong>Use Consistent Scales:</strong> Establish a modular scale for your REM values (e.g., 0.5rem,
+                            1rem, 1.5rem, 2rem, 3rem) rather than arbitrary values. This creates visual rhythm and makes your
+                            design more cohesive. Many design systems use scales based on mathematical ratios like the golden
+                            ratio or perfect fourth.
+                        </p>
+                        <p>
+                            <strong>Convert Thoughtfully:</strong> When converting an existing pixel-based design to REM, don't
+                            just mechanically convert every value. Take the opportunity to round to sensible REM values and
+                            establish a more systematic approach to spacing and sizing. For example, 14px might become 0.875rem,
+                            but consider whether 1rem would work just as well and be more maintainable.
+                        </p>
+                        <p>
+                            <strong>Test Accessibility:</strong> Always test your REM-based designs with different browser font
+                            size settings. Increase the default font size to 20px or 24px and ensure your layout remains usable,
+                            readable, and visually appealing. Check that text doesn't overflow containers and that interactive
+                            elements remain accessible.
+                        </p>
+                        <p>
+                            <strong>Document Your System:</strong> Maintain documentation of your REM scale and the reasoning
+                            behind specific values. This helps team members understand the system and make consistent decisions.
+                            Include your base font size, common REM values, and guidelines for when to use REM vs other units.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="tool-sidebar">
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+
+                        <a href="css-shadow.html" class="related-tool-item">
+                            <h4>🎨 CSS Shadow Generator</h4>
+                            <p>Create beautiful shadow effects with real-time preview</p>
+                        </a>
+
+                        <a href="json-formatter.html" class="related-tool-item">
+                            <h4>📋 JSON Formatter</h4>
+                            <p>Format and validate JSON data with syntax highlighting</p>
+                        </a>
+
+                        <a href="meta-generator.html" class="related-tool-item">
+                            <h4>🏷️ Meta Tag Generator</h4>
+                            <p>Generate SEO-friendly meta tags for your website</p>
+                        </a>
+
+                        <a href="image-base64.html" class="related-tool-item">
+                            <h4>🖼️ Image to Base64</h4>
+                            <p>Convert images to Base64 encoded strings</p>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Frontend Dev Toolkit</h4>
+                    <p>Professional online tools for modern web developers.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="css-shadow.html">CSS Shadow Generator</a></li>
+                        <li><a href="px-to-rem.html">PX to REM Converter</a></li>
+                        <li><a href="json-formatter.html">JSON Formatter</a></li>
+                        <li><a href="meta-generator.html">Meta Tag Generator</a></li>
+                        <li><a href="image-base64.html">Image to Base64</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="../terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Frontend Dev Toolkit. All rights reserved. |
+                   <a href="../privacy.html">Privacy Policy</a> |
+                   <a href="../terms.html">Terms</a> |
+                   <a href="../contact.html">Contact</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/common.js"></script>
+    <script src="../js/unit.js"></script>
+</body>
+</html>
+

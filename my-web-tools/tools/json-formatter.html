@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free JSON Formatter & Validator - Format, validate, and beautify JSON data with syntax highlighting. Detect errors and minify JSON for production.">
+    <meta name="keywords" content="json formatter, json validator, json beautifier, json minifier, web development tools">
+    <link rel="canonical" href="https://yourwebsite.com/tools/json-formatter.html">
+    
+    <title>JSON Formatter & Validator - Free Online Tool | Frontend Dev Toolkit</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">FD</div>
+                    <span>Frontend Dev Toolkit</span>
+                </a>
+                
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Tools ▾</a>
+                        <div class="dropdown-menu">
+                            <a href="css-shadow.html" class="dropdown-item">CSS Shadow Generator</a>
+                            <a href="px-to-rem.html" class="dropdown-item">PX to REM Converter</a>
+                            <a href="json-formatter.html" class="dropdown-item">JSON Formatter</a>
+                            <a href="meta-generator.html" class="dropdown-item">Meta Tag Generator</a>
+                            <a href="image-base64.html" class="dropdown-item">Image to Base64</a>
+                        </div>
+                    </li>
+                    <li><a href="../about.html" class="nav-link">About</a></li>
+                    <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="tool-page">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1>JSON Formatter & Validator</h1>
+                <p class="subtitle">Format, validate, and beautify JSON data with instant error detection</p>
+            </div>
+
+            <!-- Tool Layout -->
+            <div class="tool-layout">
+                <!-- Main Tool Area -->
+                <div class="tool-main">
+                    <!-- JSON Input Card -->
+                    <div class="tool-card">
+                        <h2>JSON Input</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Paste your JSON here</label>
+                            <textarea id="jsonInput" class="form-textarea" placeholder='{"name": "John", "age": 30}' style="min-height: 300px;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-group">
+                                <button class="btn btn-primary" onclick="formatJSON()">Format & Validate</button>
+                                <button class="btn btn-secondary" onclick="minifyJSON()">Minify</button>
+                                <button class="btn btn-secondary" onclick="clearAll()">Clear</button>
+                            </div>
+                        </div>
+
+                        <!-- Indentation Options -->
+                        <div class="form-group">
+                            <label class="form-label">Indentation</label>
+                            <select id="indentSize" class="form-select">
+                                <option value="2" selected>2 spaces</option>
+                                <option value="4">4 spaces</option>
+                                <option value="tab">Tab</option>
+                            </select>
+                        </div>
+
+                        <!-- Status Message -->
+                        <div id="statusMessage" style="padding: var(--spacing-sm); border-radius: var(--radius-md); margin-top: var(--spacing-sm); display: none;"></div>
+                    </div>
+
+                    <!-- JSON Output Card -->
+                    <div class="tool-card">
+                        <h2>Formatted Output</h2>
+                        <div class="code-output">
+                            <button class="copy-button" onclick="copyOutput()">Copy</button>
+                            <pre id="jsonOutput" style="min-height: 300px;">// Formatted JSON will appear here</pre>
+                        </div>
+                    </div>
+
+                    <!-- Introduction Section -->
+                    <div class="content-section">
+                        <h2>What is JSON Formatter & Validator?</h2>
+                        <p>
+                            The JSON Formatter & Validator is an indispensable tool for developers working with JSON (JavaScript Object Notation) data.
+                            JSON has become the de facto standard for data interchange in web applications, APIs, and configuration files. This tool
+                            helps you quickly format messy or minified JSON into a readable structure, validate JSON syntax to catch errors, and
+                            prepare JSON data for different use cases.
+                        </p>
+                        <p>
+                            Whether you're debugging API responses, configuring application settings, or preparing data for documentation, this
+                            formatter provides instant feedback on JSON validity and structure. It automatically detects syntax errors, highlights
+                            problematic areas, and provides clear error messages to help you fix issues quickly. The tool supports both beautification
+                            (adding proper indentation and line breaks) and minification (removing all whitespace for production use).
+                        </p>
+                        <p>
+                            Working with JSON can be challenging when dealing with large datasets or complex nested structures. This tool makes it
+                            easy to visualize JSON hierarchy, understand data relationships, and ensure your JSON is syntactically correct before
+                            using it in your applications. With customizable indentation options and instant validation, you can maintain clean,
+                            readable JSON that follows best practices and integrates seamlessly with your development workflow.
+                        </p>
+                    </div>
+
+                    <!-- How to Use Section -->
+                    <div class="content-section">
+                        <h2>How to Use the JSON Formatter & Validator</h2>
+                        <ol>
+                            <li>
+                                <strong>Paste Your JSON:</strong> Copy your JSON data from any source (API response, configuration file, database
+                                output, etc.) and paste it into the "JSON Input" textarea. The tool accepts JSON in any format - minified,
+                                partially formatted, or completely unformatted.
+                            </li>
+                            <li>
+                                <strong>Choose Indentation Style:</strong> Select your preferred indentation from the dropdown menu. Options include
+                                2 spaces (recommended for web), 4 spaces (common in many style guides), or tabs. This setting controls how the
+                                formatted output will be structured.
+                            </li>
+                            <li>
+                                <strong>Format and Validate:</strong> Click the "Format & Validate" button to process your JSON. The tool will
+                                immediately check for syntax errors and, if valid, display a beautifully formatted version in the output area.
+                                If errors are found, you'll see a detailed error message indicating the problem location and type.
+                            </li>
+                            <li>
+                                <strong>Review the Output:</strong> Examine the formatted JSON in the output panel. The proper indentation and
+                                structure make it easy to understand the data hierarchy, identify nested objects and arrays, and spot any logical
+                                issues in your data structure.
+                            </li>
+                            <li>
+                                <strong>Minify for Production:</strong> If you need to reduce file size for production use, click the "Minify"
+                                button. This removes all unnecessary whitespace, creating a compact version that's ideal for network transmission
+                                while maintaining full functionality.
+                            </li>
+                            <li>
+                                <strong>Copy the Result:</strong> Use the "Copy" button in the output area to copy the formatted or minified JSON
+                                to your clipboard. You can then paste it directly into your code editor, API testing tool, or documentation.
+                            </li>
+                            <li>
+                                <strong>Clear and Start Over:</strong> Click the "Clear" button to remove all content from both input and output
+                                areas, allowing you to start fresh with new JSON data.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Knowledge Section -->
+                    <div class="content-section">
+                        <h2>Understanding JSON: Structure, Validation, and Best Practices</h2>
+
+                        <h3>What is JSON?</h3>
+                        <p>
+                            JSON (JavaScript Object Notation) is a lightweight, text-based data interchange format that's easy for humans to read
+                            and write, and easy for machines to parse and generate. Originally derived from JavaScript, JSON has become a
+                            language-independent standard supported by virtually every modern programming language. It's the primary format for
+                            data exchange in web APIs, configuration files, and data storage systems.
+                        </p>
+                        <p>
+                            JSON represents data using two fundamental structures: objects (collections of key-value pairs enclosed in curly braces)
+                            and arrays (ordered lists of values enclosed in square brackets). Values can be strings, numbers, booleans, null,
+                            objects, or arrays, allowing for complex nested data structures. This simplicity and flexibility make JSON ideal for
+                            representing structured data in a human-readable format.
+                        </p>
+
+                        <h3>Common JSON Syntax Errors and How to Fix Them</h3>
+                        <p>
+                            <strong>Missing or Extra Commas:</strong> One of the most common errors is forgetting commas between array elements or
+                            object properties, or adding a trailing comma after the last item. JSON strictly prohibits trailing commas, unlike
+                            JavaScript. Always ensure commas separate items but don't follow the final item in an object or array.
+                        </p>
+                        <p>
+                            <strong>Unquoted Keys:</strong> In JSON, all object keys must be enclosed in double quotes. While JavaScript allows
+                            unquoted keys, JSON does not. For example, {name: "John"} is invalid JSON; it must be {"name": "John"}. This is a
+                            frequent source of errors when converting JavaScript objects to JSON.
+                        </p>
+                        <p>
+                            <strong>Single Quotes:</strong> JSON requires double quotes for strings; single quotes are not valid. If your data
+                            contains single quotes, you must use double quotes for the string delimiters and escape any internal double quotes
+                            with backslashes. For example: {"message": "He said \"Hello\""}.
+                        </p>
+                        <p>
+                            <strong>Undefined and Functions:</strong> JSON does not support undefined values, functions, or other JavaScript-specific
+                            types. Only strings, numbers, booleans, null, objects, and arrays are valid. When serializing JavaScript objects to
+                            JSON, these unsupported types are typically omitted or converted to null.
+                        </p>
+                        <p>
+                            <strong>Comments:</strong> Unlike many programming languages, JSON does not support comments. If you need to include
+                            explanatory text, you must use a designated property in your JSON structure, such as "_comment" or "description".
+                            Some JSON parsers support comments as an extension, but standard JSON does not.
+                        </p>
+
+                        <h3>JSON Best Practices for Development</h3>
+                        <p>
+                            <strong>Consistent Naming Conventions:</strong> Use consistent naming for your JSON keys throughout your application.
+                            Common conventions include camelCase (firstName), snake_case (first_name), or kebab-case (first-name). Choose one
+                            style and stick with it across your entire API or data structure for better maintainability and developer experience.
+                        </p>
+                        <p>
+                            <strong>Meaningful Key Names:</strong> Use descriptive, self-documenting key names that clearly indicate the data they
+                            contain. Avoid abbreviations unless they're widely understood. For example, use "emailAddress" instead of "email" or
+                            "em" to avoid ambiguity. Good naming reduces the need for external documentation.
+                        </p>
+                        <p>
+                            <strong>Flat vs Nested Structures:</strong> Balance between flat and nested structures based on your use case. Deeply
+                            nested JSON can be difficult to work with and may indicate a need for restructuring. However, some nesting is natural
+                            and appropriate for representing hierarchical relationships. Consider your access patterns and query requirements when
+                            designing JSON structures.
+                        </p>
+                        <p>
+                            <strong>Null vs Omission:</strong> Decide whether to include keys with null values or omit them entirely. Both approaches
+                            are valid, but consistency is key. Including null values makes the data structure more explicit and predictable, while
+                            omitting them reduces payload size. Document your choice and apply it consistently across your API.
+                        </p>
+                        <p>
+                            <strong>Version Your JSON Schemas:</strong> For APIs and configuration files, include version information in your JSON
+                            to support backward compatibility and smooth migrations. This can be a simple version property at the root level,
+                            allowing consumers to handle different data structures appropriately.
+                        </p>
+
+                        <h3>Performance and Security Considerations</h3>
+                        <p>
+                            <strong>Size Optimization:</strong> Large JSON payloads can impact application performance, especially on mobile networks.
+                            Use minification to remove unnecessary whitespace in production. Consider pagination for large datasets, and use
+                            compression (gzip) at the HTTP level. Evaluate whether all fields are necessary for each use case, and consider
+                            implementing field filtering in your API.
+                        </p>
+                        <p>
+                            <strong>Parsing Performance:</strong> JSON parsing can be CPU-intensive for very large documents. Stream parsing or
+                            incremental parsing techniques can help with extremely large files. Be aware of parser limitations in different
+                            environments, particularly regarding maximum nesting depth and string length.
+                        </p>
+                        <p>
+                            <strong>Security Concerns:</strong> Never use eval() to parse JSON in JavaScript; always use JSON.parse(). Be cautious
+                            with user-supplied JSON data, as malicious payloads can cause denial-of-service through deeply nested structures or
+                            extremely large strings. Implement size limits and validation on JSON inputs. Be aware of potential injection attacks
+                            when embedding JSON in HTML or other contexts.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="tool-sidebar">
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+
+                        <a href="css-shadow.html" class="related-tool-item">
+                            <h4>🎨 CSS Shadow Generator</h4>
+                            <p>Create beautiful shadow effects with real-time preview</p>
+                        </a>
+
+                        <a href="px-to-rem.html" class="related-tool-item">
+                            <h4>📏 PX to REM Converter</h4>
+                            <p>Convert pixel values to REM units for responsive design</p>
+                        </a>
+
+                        <a href="meta-generator.html" class="related-tool-item">
+                            <h4>🏷️ Meta Tag Generator</h4>
+                            <p>Generate SEO-friendly meta tags for your website</p>
+                        </a>
+
+                        <a href="image-base64.html" class="related-tool-item">
+                            <h4>🖼️ Image to Base64</h4>
+                            <p>Convert images to Base64 encoded strings</p>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Frontend Dev Toolkit</h4>
+                    <p>Professional online tools for modern web developers.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="css-shadow.html">CSS Shadow Generator</a></li>
+                        <li><a href="px-to-rem.html">PX to REM Converter</a></li>
+                        <li><a href="json-formatter.html">JSON Formatter</a></li>
+                        <li><a href="meta-generator.html">Meta Tag Generator</a></li>
+                        <li><a href="image-base64.html">Image to Base64</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="../terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Frontend Dev Toolkit. All rights reserved. |
+                   <a href="../privacy.html">Privacy Policy</a> |
+                   <a href="../terms.html">Terms</a> |
+                   <a href="../contact.html">Contact</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/common.js"></script>
+    <script src="../js/json-fmt.js"></script>
+</body>
+</html>
+

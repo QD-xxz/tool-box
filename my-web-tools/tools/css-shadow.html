@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free CSS Shadow Generator - Create beautiful box-shadow and text-shadow effects with real-time preview. Adjust blur, spread, color, and position with intuitive controls.">
+    <meta name="keywords" content="css shadow generator, box shadow, text shadow, css tools, web development">
+    <link rel="canonical" href="https://yourwebsite.com/tools/css-shadow.html">
+    
+    <title>CSS Shadow Generator - Free Online Tool | Frontend Dev Toolkit</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">FD</div>
+                    <span>Frontend Dev Toolkit</span>
+                </a>
+                
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Tools ▾</a>
+                        <div class="dropdown-menu">
+                            <a href="css-shadow.html" class="dropdown-item">CSS Shadow Generator</a>
+                            <a href="px-to-rem.html" class="dropdown-item">PX to REM Converter</a>
+                            <a href="json-formatter.html" class="dropdown-item">JSON Formatter</a>
+                            <a href="meta-generator.html" class="dropdown-item">Meta Tag Generator</a>
+                            <a href="image-base64.html" class="dropdown-item">Image to Base64</a>
+                        </div>
+                    </li>
+                    <li><a href="../about.html" class="nav-link">About</a></li>
+                    <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="tool-page">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1>CSS Shadow Generator</h1>
+                <p class="subtitle">Create beautiful box-shadow and text-shadow effects with real-time preview</p>
+            </div>
+
+            <!-- Tool Layout -->
+            <div class="tool-layout">
+                <!-- Main Tool Area -->
+                <div class="tool-main">
+                    <!-- Tool Card -->
+                    <div class="tool-card">
+                        <h2>Shadow Controls</h2>
+                        
+                        <!-- Shadow Type Selection -->
+                        <div class="form-group">
+                            <label class="form-label">Shadow Type</label>
+                            <div class="input-group">
+                                <button id="boxShadowBtn" class="btn btn-primary">Box Shadow</button>
+                                <button id="textShadowBtn" class="btn btn-secondary">Text Shadow</button>
+                            </div>
+                        </div>
+
+                        <!-- Horizontal Offset -->
+                        <div class="form-group">
+                            <label class="form-label">Horizontal Offset: <span id="hOffsetValue">10</span>px</label>
+                            <input type="range" id="hOffset" class="form-range" min="-100" max="100" value="10">
+                        </div>
+
+                        <!-- Vertical Offset -->
+                        <div class="form-group">
+                            <label class="form-label">Vertical Offset: <span id="vOffsetValue">10</span>px</label>
+                            <input type="range" id="vOffset" class="form-range" min="-100" max="100" value="10">
+                        </div>
+
+                        <!-- Blur Radius -->
+                        <div class="form-group">
+                            <label class="form-label">Blur Radius: <span id="blurValue">20</span>px</label>
+                            <input type="range" id="blur" class="form-range" min="0" max="100" value="20">
+                        </div>
+
+                        <!-- Spread Radius (Box Shadow Only) -->
+                        <div class="form-group" id="spreadGroup">
+                            <label class="form-label">Spread Radius: <span id="spreadValue">0</span>px</label>
+                            <input type="range" id="spread" class="form-range" min="-50" max="50" value="0">
+                        </div>
+
+                        <!-- Shadow Color -->
+                        <div class="form-group">
+                            <label class="form-label">Shadow Color</label>
+                            <div class="color-picker-group">
+                                <input type="color" id="shadowColor" class="color-picker" value="#000000">
+                                <input type="text" id="shadowColorHex" class="form-input" value="#000000">
+                            </div>
+                        </div>
+
+                        <!-- Opacity -->
+                        <div class="form-group">
+                            <label class="form-label">Opacity: <span id="opacityValue">0.5</span></label>
+                            <input type="range" id="opacity" class="form-range" min="0" max="1" step="0.01" value="0.5">
+                        </div>
+
+                        <!-- Inset Option (Box Shadow Only) -->
+                        <div class="form-group" id="insetGroup">
+                            <label class="form-label">
+                                <input type="checkbox" id="inset"> Inset Shadow
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Preview Card -->
+                    <div class="tool-card">
+                        <h2>Live Preview</h2>
+                        <div class="preview-box">
+                            <div id="previewElement" class="preview-content">
+                                <div id="boxPreview" style="width: 200px; height: 200px; background: #3b82f6; border-radius: 12px;"></div>
+                                <h3 id="textPreview" style="display: none; font-size: 3rem; font-weight: bold; color: #1e293b;">Shadow Text</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CSS Output -->
+                    <div class="tool-card">
+                        <h2>Generated CSS Code</h2>
+                        <div class="code-output">
+                            <button class="copy-button" onclick="copyCode()">Copy Code</button>
+                            <pre id="cssOutput">box-shadow: 10px 10px 20px 0px rgba(0, 0, 0, 0.5);</pre>
+                        </div>
+                    </div>
+
+                    <!-- Introduction Section -->
+                    <div class="content-section">
+                        <h2>What is CSS Shadow Generator?</h2>
+                        <p>
+                            The CSS Shadow Generator is a powerful and intuitive online tool designed to help web developers
+                            and designers create stunning shadow effects for their websites. Whether you need a subtle box-shadow
+                            for cards and containers, or dramatic text-shadow effects for headings, this tool provides real-time
+                            visual feedback and generates production-ready CSS code instantly.
+                        </p>
+                        <p>
+                            Shadows are essential design elements in modern web development. They add depth, hierarchy, and
+                            visual interest to flat designs. With our generator, you can experiment with different shadow
+                            parameters including horizontal and vertical offsets, blur radius, spread radius, color, and
+                            opacity. The live preview updates instantly as you adjust the controls, allowing you to see
+                            exactly how your shadow will look before implementing it in your project.
+                        </p>
+                        <p>
+                            This tool supports both box-shadow (for elements like divs, buttons, and cards) and text-shadow
+                            (for typography effects). The generated CSS code is clean, optimized, and ready to copy directly
+                            into your stylesheets. No more guessing values or trial-and-error in your code editor – get
+                            perfect shadows every time with our visual interface.
+                        </p>
+                    </div>
+
+                    <!-- How to Use Section -->
+                    <div class="content-section">
+                        <h2>How to Use the CSS Shadow Generator</h2>
+                        <ol>
+                            <li>
+                                <strong>Choose Shadow Type:</strong> Select between "Box Shadow" for element shadows or
+                                "Text Shadow" for typography effects. The interface will automatically adjust to show
+                                relevant controls for your selection.
+                            </li>
+                            <li>
+                                <strong>Adjust Horizontal Offset:</strong> Use the slider to move the shadow left or right.
+                                Positive values move the shadow to the right, negative values move it to the left. This
+                                creates the illusion of light coming from different angles.
+                            </li>
+                            <li>
+                                <strong>Adjust Vertical Offset:</strong> Control the vertical position of the shadow.
+                                Positive values move the shadow down, negative values move it up. Combined with horizontal
+                                offset, this determines the light source direction.
+                            </li>
+                            <li>
+                                <strong>Set Blur Radius:</strong> Control how soft or sharp the shadow appears. Higher
+                                values create softer, more diffused shadows, while lower values create sharper, more
+                                defined shadows. A blur of 0 creates a hard shadow edge.
+                            </li>
+                            <li>
+                                <strong>Adjust Spread Radius (Box Shadow Only):</strong> This parameter controls how much
+                                the shadow expands or contracts. Positive values make the shadow larger than the element,
+                                negative values make it smaller. This is only available for box-shadow.
+                            </li>
+                            <li>
+                                <strong>Choose Shadow Color:</strong> Click the color picker to select your shadow color,
+                                or enter a hex color code directly. You can also adjust the opacity slider to control
+                                shadow transparency for more subtle effects.
+                            </li>
+                            <li>
+                                <strong>Toggle Inset (Box Shadow Only):</strong> Check this option to create an inner
+                                shadow effect, making elements appear recessed or pressed into the page. This is perfect
+                                for creating depth in UI elements.
+                            </li>
+                            <li>
+                                <strong>Preview and Copy:</strong> Watch the live preview update in real-time as you
+                                adjust parameters. When satisfied with your shadow, click the "Copy Code" button to copy
+                                the generated CSS to your clipboard, ready to paste into your project.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Knowledge Section -->
+                    <div class="content-section">
+                        <h2>Understanding CSS Shadows: Best Practices and Tips</h2>
+
+                        <h3>Why Use CSS Shadows?</h3>
+                        <p>
+                            CSS shadows are fundamental to modern web design for several important reasons. First, they
+                            create visual hierarchy by making important elements appear to float above the page, drawing
+                            user attention to key content. Second, shadows add realism and depth to otherwise flat designs,
+                            making interfaces feel more tangible and interactive. Third, they improve usability by providing
+                            visual feedback – for example, a button with a shadow appears clickable, and the shadow can
+                            change on hover to confirm interactivity.
+                        </p>
+
+                        <h3>Box Shadow vs Text Shadow</h3>
+                        <p>
+                            <strong>Box Shadow</strong> is applied to the entire element box, including its background and
+                            border. It's perfect for cards, buttons, containers, images, and any block-level element. Box
+                            shadow supports the spread parameter and inset option, giving you more control over the shadow
+                            appearance. Common use cases include card elevation in Material Design, button depth effects,
+                            and focus indicators for form inputs.
+                        </p>
+                        <p>
+                            <strong>Text Shadow</strong> is applied only to the text content itself, following the shape
+                            of each character. It's ideal for creating dramatic typography effects, improving text
+                            readability over images, and adding depth to headings. Text shadow doesn't support spread or
+                            inset options, but you can layer multiple text shadows for complex effects like glowing text
+                            or 3D typography.
+                        </p>
+
+                        <h3>Performance Considerations</h3>
+                        <p>
+                            While CSS shadows are hardware-accelerated in modern browsers, excessive use can impact
+                            performance, especially on mobile devices. Here are some optimization tips: Use shadows
+                            sparingly and purposefully rather than on every element. Avoid animating shadows directly –
+                            instead, animate opacity or transform properties. Consider using simpler shadows (smaller blur
+                            radius) for better performance. For complex shadow effects, sometimes a background image or
+                            SVG filter can be more efficient than multiple layered shadows.
+                        </p>
+
+                        <h3>Design Best Practices</h3>
+                        <p>
+                            Effective shadow design follows natural lighting principles. Shadows should be consistent
+                            across your interface – if light comes from the top-left on one element, it should come from
+                            the same direction everywhere. Use subtle shadows for most UI elements; dramatic shadows should
+                            be reserved for special emphasis. Consider your color scheme – dark shadows work well on light
+                            backgrounds, but on dark backgrounds, you might need lighter shadows or glows. The blur radius
+                            should generally increase with the shadow offset to maintain realism – objects further from a
+                            surface cast softer shadows.
+                        </p>
+
+                        <h3>Accessibility Considerations</h3>
+                        <p>
+                            Never rely solely on shadows to convey important information. Some users may have visual
+                            impairments or use high-contrast modes that remove shadows. Always combine shadows with other
+                            visual cues like borders, colors, or spacing. Ensure that interactive elements remain clearly
+                            identifiable even without shadows. Test your designs in different lighting conditions and on
+                            various devices to ensure shadows enhance rather than hinder usability.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="tool-sidebar">
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+
+                        <a href="px-to-rem.html" class="related-tool-item">
+                            <h4>📏 PX to REM Converter</h4>
+                            <p>Convert pixel values to REM units for responsive design</p>
+                        </a>
+
+                        <a href="json-formatter.html" class="related-tool-item">
+                            <h4>📋 JSON Formatter</h4>
+                            <p>Format and validate JSON data with syntax highlighting</p>
+                        </a>
+
+                        <a href="meta-generator.html" class="related-tool-item">
+                            <h4>🏷️ Meta Tag Generator</h4>
+                            <p>Generate SEO-friendly meta tags for your website</p>
+                        </a>
+
+                        <a href="image-base64.html" class="related-tool-item">
+                            <h4>🖼️ Image to Base64</h4>
+                            <p>Convert images to Base64 encoded strings</p>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Frontend Dev Toolkit</h4>
+                    <p>Professional online tools for modern web developers. Fast, free, and always available.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="css-shadow.html">CSS Shadow Generator</a></li>
+                        <li><a href="px-to-rem.html">PX to REM Converter</a></li>
+                        <li><a href="json-formatter.html">JSON Formatter</a></li>
+                        <li><a href="meta-generator.html">Meta Tag Generator</a></li>
+                        <li><a href="image-base64.html">Image to Base64</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="../terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Frontend Dev Toolkit. All rights reserved. |
+                   <a href="../privacy.html">Privacy Policy</a> |
+                   <a href="../terms.html">Terms of Service</a> |
+                   <a href="../contact.html">Contact Us</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/common.js"></script>
+    <script src="../js/shadow.js"></script>
+</body>
+</html>
+

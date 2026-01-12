@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Meta Tag Generator - Generate SEO-friendly meta tags for your website. Includes Open Graph and Twitter Card support for better social media sharing.">
+    <meta name="keywords" content="meta tag generator, seo tools, open graph, twitter cards, web development">
+    <link rel="canonical" href="https://yourwebsite.com/tools/meta-generator.html">
+    
+    <title>Meta Tag Generator - Free SEO Tool | Frontend Dev Toolkit</title>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tools.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="../index.html" class="logo">
+                    <div class="logo-icon">FD</div>
+                    <span>Frontend Dev Toolkit</span>
+                </a>
+                
+                <div class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle">Tools ▾</a>
+                        <div class="dropdown-menu">
+                            <a href="css-shadow.html" class="dropdown-item">CSS Shadow Generator</a>
+                            <a href="px-to-rem.html" class="dropdown-item">PX to REM Converter</a>
+                            <a href="json-formatter.html" class="dropdown-item">JSON Formatter</a>
+                            <a href="meta-generator.html" class="dropdown-item">Meta Tag Generator</a>
+                            <a href="image-base64.html" class="dropdown-item">Image to Base64</a>
+                        </div>
+                    </li>
+                    <li><a href="../about.html" class="nav-link">About</a></li>
+                    <li><a href="../contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="tool-page">
+            <!-- Tool Header -->
+            <div class="tool-header">
+                <h1>Meta Tag Generator</h1>
+                <p class="subtitle">Generate SEO-friendly meta tags for better search rankings and social sharing</p>
+            </div>
+
+            <!-- Tool Layout -->
+            <div class="tool-layout">
+                <!-- Main Tool Area -->
+                <div class="tool-main">
+                    <!-- Basic Meta Tags -->
+                    <div class="tool-card">
+                        <h2>Basic Meta Tags</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Page Title</label>
+                            <input type="text" id="pageTitle" class="form-input" placeholder="Your Page Title - Brand Name">
+                            <small style="color: var(--text-muted);">Recommended: 50-60 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Meta Description</label>
+                            <textarea id="metaDescription" class="form-textarea" placeholder="A compelling description of your page content..." style="min-height: 100px;"></textarea>
+                            <small style="color: var(--text-muted);">Recommended: 150-160 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Keywords (comma-separated)</label>
+                            <input type="text" id="keywords" class="form-input" placeholder="keyword1, keyword2, keyword3">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Author</label>
+                            <input type="text" id="author" class="form-input" placeholder="Your Name or Company">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Canonical URL</label>
+                            <input type="url" id="canonicalUrl" class="form-input" placeholder="https://yourwebsite.com/page">
+                        </div>
+                    </div>
+
+                    <!-- Open Graph Tags -->
+                    <div class="tool-card">
+                        <h2>Open Graph (Facebook, LinkedIn)</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">OG Title</label>
+                            <input type="text" id="ogTitle" class="form-input" placeholder="Title for social media">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">OG Description</label>
+                            <textarea id="ogDescription" class="form-textarea" placeholder="Description for social media..." style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">OG Image URL</label>
+                            <input type="url" id="ogImage" class="form-input" placeholder="https://yourwebsite.com/image.jpg">
+                            <small style="color: var(--text-muted);">Recommended: 1200x630px</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">OG Type</label>
+                            <select id="ogType" class="form-select">
+                                <option value="website">Website</option>
+                                <option value="article">Article</option>
+                                <option value="product">Product</option>
+                                <option value="profile">Profile</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">OG URL</label>
+                            <input type="url" id="ogUrl" class="form-input" placeholder="https://yourwebsite.com/page">
+                        </div>
+                    </div>
+
+                    <!-- Twitter Card Tags -->
+                    <div class="tool-card">
+                        <h2>Twitter Card</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Twitter Card Type</label>
+                            <select id="twitterCard" class="form-select">
+                                <option value="summary">Summary</option>
+                                <option value="summary_large_image">Summary Large Image</option>
+                                <option value="app">App</option>
+                                <option value="player">Player</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Twitter Title</label>
+                            <input type="text" id="twitterTitle" class="form-input" placeholder="Title for Twitter">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Twitter Description</label>
+                            <textarea id="twitterDescription" class="form-textarea" placeholder="Description for Twitter..." style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Twitter Image URL</label>
+                            <input type="url" id="twitterImage" class="form-input" placeholder="https://yourwebsite.com/image.jpg">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Twitter Site Handle</label>
+                            <input type="text" id="twitterSite" class="form-input" placeholder="@yourusername">
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="tool-card">
+                        <button class="btn btn-primary btn-lg" onclick="generateMetaTags()" style="width: 100%;">Generate Meta Tags</button>
+                    </div>
+
+                    <!-- Generated Output -->
+                    <div class="tool-card">
+                        <h2>Generated Meta Tags</h2>
+                        <div class="code-output">
+                            <button class="copy-button" onclick="copyMetaTags()">Copy All</button>
+                            <pre id="metaOutput"><!-- Generated meta tags will appear here --></pre>
+                        </div>
+                    </div>
+
+                    <!-- Introduction Section -->
+                    <div class="content-section">
+                        <h2>What is Meta Tag Generator?</h2>
+                        <p>
+                            The Meta Tag Generator is a comprehensive SEO tool designed to help web developers and digital marketers create
+                            optimized meta tags for their websites. Meta tags are HTML elements that provide structured metadata about web pages
+                            to search engines and social media platforms. Properly configured meta tags are essential for improving search engine
+                            rankings, increasing click-through rates, and ensuring your content displays beautifully when shared on social media.
+                        </p>
+                        <p>
+                            This tool generates three critical types of meta tags: basic SEO meta tags (title, description, keywords), Open Graph
+                            tags for Facebook and LinkedIn, and Twitter Card tags for Twitter. Each type serves a specific purpose in how your
+                            content appears across different platforms. The generator provides a user-friendly interface where you can input your
+                            page information once and receive properly formatted, ready-to-use HTML meta tags that follow current best practices
+                            and platform requirements.
+                        </p>
+                        <p>
+                            Whether you're launching a new website, optimizing existing pages, or managing social media presence, this tool
+                            streamlines the process of creating professional meta tags. It eliminates the need to remember complex syntax,
+                            recommended character limits, and platform-specific requirements. Simply fill in your content details, and the
+                            generator produces clean, validated HTML code that you can immediately paste into your website's head section.
+                        </p>
+                    </div>
+
+                    <!-- How to Use Section -->
+                    <div class="content-section">
+                        <h2>How to Use the Meta Tag Generator</h2>
+                        <ol>
+                            <li>
+                                <strong>Enter Basic Information:</strong> Start by filling in the "Basic Meta Tags" section. Enter your page
+                                title (50-60 characters recommended), meta description (150-160 characters), relevant keywords, author name,
+                                and canonical URL. These fundamental tags help search engines understand and index your content properly.
+                            </li>
+                            <li>
+                                <strong>Configure Open Graph Tags:</strong> Fill in the Open Graph section to control how your content appears
+                                when shared on Facebook, LinkedIn, and other platforms that support Open Graph protocol. Include a compelling
+                                title, description, image URL (1200x630px recommended), content type, and page URL. These tags significantly
+                                impact social media engagement.
+                            </li>
+                            <li>
+                                <strong>Set Up Twitter Cards:</strong> Complete the Twitter Card section to optimize how your content displays
+                                on Twitter. Choose the appropriate card type (summary or summary with large image), provide Twitter-specific
+                                title and description, image URL, and your Twitter handle. Twitter Cards can dramatically increase engagement
+                                and click-through rates from tweets.
+                            </li>
+                            <li>
+                                <strong>Generate Tags:</strong> Click the "Generate Meta Tags" button to create your complete set of meta tags.
+                                The tool will compile all your inputs into properly formatted HTML code, following current standards and best
+                                practices for each platform.
+                            </li>
+                            <li>
+                                <strong>Review and Copy:</strong> Examine the generated code in the output area. Verify that all information
+                                is correct and properly formatted. Use the "Copy All" button to copy the entire set of meta tags to your
+                                clipboard.
+                            </li>
+                            <li>
+                                <strong>Implement in Your Website:</strong> Paste the copied meta tags into the &lt;head&gt; section of your
+                                HTML document, preferably near the top. Ensure they appear before any content-rendering elements for optimal
+                                performance and proper indexing by search engines and social platforms.
+                            </li>
+                            <li>
+                                <strong>Test Your Implementation:</strong> After implementing the tags, use validation tools like Facebook's
+                                Sharing Debugger and Twitter's Card Validator to verify that your meta tags are working correctly and displaying
+                                as intended on each platform.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Knowledge Section -->
+                    <div class="content-section">
+                        <h2>Understanding Meta Tags: SEO and Social Media Optimization</h2>
+
+                        <h3>Why Meta Tags Matter for SEO</h3>
+                        <p>
+                            Meta tags are fundamental to search engine optimization because they provide search engines with structured information
+                            about your web pages. While search engines have become sophisticated at understanding content, meta tags remain the
+                            primary way to explicitly communicate your page's purpose, topic, and relevance. The title tag is one of the most
+                            important ranking factors, directly influencing both search rankings and click-through rates from search results.
+                        </p>
+                        <p>
+                            The meta description, while not a direct ranking factor, significantly impacts user behavior. A compelling description
+                            can dramatically increase click-through rates from search results, which indirectly improves rankings through increased
+                            engagement signals. Search engines use these engagement metrics as quality indicators, making well-crafted meta
+                            descriptions essential for SEO success. Additionally, meta tags help search engines understand page relationships,
+                            prevent duplicate content issues, and properly attribute authorship.
+                        </p>
+
+                        <h3>Open Graph Protocol: Controlling Social Sharing</h3>
+                        <p>
+                            Open Graph protocol, developed by Facebook, has become the standard for controlling how content appears when shared
+                            on social media platforms. When someone shares your URL on Facebook, LinkedIn, or other platforms supporting Open
+                            Graph, these platforms read your Open Graph tags to determine what title, description, and image to display. Without
+                            proper Open Graph tags, platforms may choose arbitrary or inappropriate content from your page, resulting in poor
+                            presentation and reduced engagement.
+                        </p>
+                        <p>
+                            The og:image tag is particularly crucial because visual content drives social media engagement. A well-chosen image
+                            can increase click-through rates by 2-3x compared to text-only shares. The recommended size of 1200x630 pixels ensures
+                            your image displays properly across different devices and platforms. The og:type tag helps platforms understand your
+                            content category (website, article, product, etc.), enabling appropriate display formatting and additional features
+                            like article publication dates or product pricing.
+                        </p>
+
+                        <h3>Twitter Cards: Enhanced Twitter Presence</h3>
+                        <p>
+                            Twitter Cards extend basic tweets with rich media attachments, transforming simple links into engaging visual content.
+                            When properly configured, Twitter Cards can include images, descriptions, and additional metadata that make your
+                            content stand out in crowded Twitter feeds. Studies show that tweets with Twitter Cards receive significantly higher
+                            engagement rates, including more retweets, likes, and click-throughs compared to standard link tweets.
+                        </p>
+                        <p>
+                            Twitter supports several card types, each suited for different content. The "summary" card provides a compact
+                            presentation with a small image, ideal for articles and blog posts. The "summary_large_image" card features a
+                            prominent image, perfect for visual content, infographics, or photo-heavy articles. Specialized cards like "app"
+                            and "player" support mobile app promotion and embedded media players respectively. Choosing the right card type
+                            for your content maximizes its impact on Twitter.
+                        </p>
+
+                        <h3>Best Practices for Meta Tag Optimization</h3>
+                        <p>
+                            <strong>Title Tag Optimization:</strong> Keep titles between 50-60 characters to avoid truncation in search results.
+                            Include your primary keyword near the beginning, but prioritize readability and user appeal over keyword stuffing.
+                            Use your brand name consistently, typically at the end of the title. Create unique titles for every page to avoid
+                            duplicate content issues and help search engines understand your site structure.
+                        </p>
+                        <p>
+                            <strong>Description Best Practices:</strong> Write compelling meta descriptions between 150-160 characters that
+                            accurately summarize page content while encouraging clicks. Include a clear call-to-action and your primary keyword
+                            naturally. While meta descriptions don't directly impact rankings, they're essentially your ad copy in search results,
+                            making them crucial for click-through rates. Avoid duplicate descriptions across pages.
+                        </p>
+                        <p>
+                            <strong>Image Optimization:</strong> Use high-quality images sized appropriately for each platform (1200x630px for
+                            Open Graph, similar for Twitter Cards). Ensure images are relevant to your content and visually appealing at small
+                            sizes. Include important visual elements in the center of the image, as different platforms may crop differently.
+                            Use absolute URLs for images to ensure they load correctly when shared.
+                        </p>
+                        <p>
+                            <strong>Consistency Across Platforms:</strong> While you can customize content for each platform, maintain consistency
+                            in your core message. Use similar titles and descriptions across basic meta tags, Open Graph, and Twitter Cards unless
+                            you have specific reasons to differentiate. This consistency reinforces your brand message and ensures users have a
+                            coherent experience regardless of how they discover your content.
+                        </p>
+                        <p>
+                            <strong>Regular Testing and Updates:</strong> Meta tags aren't set-and-forget elements. Regularly test how your pages
+                            appear in search results and on social platforms using tools like Google Search Console, Facebook Sharing Debugger,
+                            and Twitter Card Validator. Update meta tags based on performance data, seasonal changes, or content updates. Monitor
+                            click-through rates and adjust titles and descriptions to improve performance.
+                        </p>
+
+                        <h3>Common Mistakes to Avoid</h3>
+                        <p>
+                            <strong>Duplicate Meta Tags:</strong> Using identical meta tags across multiple pages confuses search engines and
+                            wastes opportunities to target different keywords and audiences. Every page should have unique, relevant meta tags
+                            that accurately describe its specific content.
+                        </p>
+                        <p>
+                            <strong>Keyword Stuffing:</strong> Overloading meta tags with keywords harms rather than helps SEO. Search engines
+                            penalize obvious keyword stuffing, and users are less likely to click on unnatural-sounding titles and descriptions.
+                            Focus on creating compelling, readable content that naturally incorporates relevant keywords.
+                        </p>
+                        <p>
+                            <strong>Ignoring Character Limits:</strong> Exceeding recommended character limits results in truncated text in search
+                            results and social shares, potentially cutting off important information or calls-to-action. Always preview how your
+                            meta tags will appear and adjust to fit within platform limits.
+                        </p>
+                        <p>
+                            <strong>Missing or Broken Images:</strong> Broken image URLs in Open Graph or Twitter Card tags result in poor social
+                            media presentation. Always use absolute URLs, verify images are accessible, and test social sharing before promoting
+                            content. Consider having fallback images for pages without specific featured images.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="tool-sidebar">
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+
+                        <a href="css-shadow.html" class="related-tool-item">
+                            <h4>🎨 CSS Shadow Generator</h4>
+                            <p>Create beautiful shadow effects with real-time preview</p>
+                        </a>
+
+                        <a href="px-to-rem.html" class="related-tool-item">
+                            <h4>📏 PX to REM Converter</h4>
+                            <p>Convert pixel values to REM units for responsive design</p>
+                        </a>
+
+                        <a href="json-formatter.html" class="related-tool-item">
+                            <h4>📋 JSON Formatter</h4>
+                            <p>Format and validate JSON data with syntax highlighting</p>
+                        </a>
+
+                        <a href="image-base64.html" class="related-tool-item">
+                            <h4>🖼️ Image to Base64</h4>
+                            <p>Convert images to Base64 encoded strings</p>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Frontend Dev Toolkit</h4>
+                    <p>Professional online tools for modern web developers.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="css-shadow.html">CSS Shadow Generator</a></li>
+                        <li><a href="px-to-rem.html">PX to REM Converter</a></li>
+                        <li><a href="json-formatter.html">JSON Formatter</a></li>
+                        <li><a href="meta-generator.html">Meta Tag Generator</a></li>
+                        <li><a href="image-base64.html">Image to Base64</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">About Us</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="../terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Frontend Dev Toolkit. All rights reserved. |
+                   <a href="../privacy.html">Privacy Policy</a> |
+                   <a href="../terms.html">Terms</a> |
+                   <a href="../contact.html">Contact</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/common.js"></script>
+    <script src="../js/meta-gen.js"></script>
+</body>
+</html>
+
